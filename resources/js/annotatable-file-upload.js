@@ -743,11 +743,19 @@ export default function annotatableFileUploadFormComponent({
             if (this.isAnnotating && this.markerArea) {
                 // Render the annotated image
                 return new Promise((resolve) => {
-                    this.markerArea.addEventListener('render', (event) => {
+                    const handleRender = (event) => {
+                        // Remove listener to prevent multiple calls
+                        this.markerArea.removeEventListener('render', handleRender)
                         // event.dataUrl contains the annotated image
                         this.processAndSaveImage(event.dataUrl).then(resolve)
-                    })
-                    this.markerArea.render()
+                    }
+                    this.markerArea.addEventListener('render', handleRender)
+                    // Small delay to ensure listener is attached
+                    setTimeout(() => {
+                        if (this.markerArea) {
+                            this.markerArea.render()
+                        }
+                    }, 50)
                 })
             } else if (hasAnnotation && this.annotationState?.markers?.length > 0) {
                 // Not currently annotating but have saved annotations
