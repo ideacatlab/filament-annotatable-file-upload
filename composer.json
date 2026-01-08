@@ -1,0 +1,56 @@
+{
+    "name": "turbocat/filament-annotatable-file-upload",
+    "description": "Filament form component with integrated image cropping and annotation using markerjs2",
+    "keywords": [
+        "filament",
+        "laravel",
+        "file-upload",
+        "image-editor",
+        "annotation",
+        "markerjs2",
+        "cropper"
+    ],
+    "homepage": "https://github.com/turbocat/filament-annotatable-file-upload",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "TurboCat",
+            "email": "hello@turbocat.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/forms": "^4.0",
+        "filament/support": "^4.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Turbocat\\FilamentAnnotatableFileUpload\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Turbocat\\FilamentAnnotatableFileUpload\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Turbocat\\FilamentAnnotatableFileUpload\\AnnotatableFileUploadServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
